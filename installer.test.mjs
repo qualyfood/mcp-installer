@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
-import {authorizeAgent,canonicalEndpoint,updateConfig,validateEndpoint,writeConfig} from './bin/qualyfood-mcp.js';
+import {agentDefinitions,authorizeAgent,canonicalEndpoint,detectAgents,updateConfig,validateEndpoint,writeConfig} from './bin/qualyfood-mcp.js';
 
 test('updates each supported config without removing unrelated servers',()=>{
   const endpoint='https://qualy.food/mcp',auth='Basic cXVhbHlmb29kOnRlc3Q=';
@@ -46,4 +46,15 @@ test('starts native OAuth login after installation when agent supports it',async
 
 test('reports OAuth login failure with actionable command',async()=>{
   await assert.rejects(authorizeAgent('claude',{run:async()=>{throw new Error('fail')}}),/claude mcp login qualyfood/);
+});
+
+test('detects installed agent configs and executable commands',async()=>{
+  const home=await fs.mkdtemp(path.join(os.tmpdir(),'qualyfood-agents-'));
+  await fs.mkdir(path.dirname(agentDefinitions(home).codex.file),{recursive:true});
+  await fs.mkdir(path.dirname(agentDefinitions(home).hermes.file),{recursive:true});
+  const bin=await fs.mkdtemp(path.join(os.tmpdir(),'qualyfood-bin-'));
+  const claude=path.join(bin,process.platform==='win32'?'claude.exe':'claude'); await fs.writeFile(claude,''); if(process.platform!=='win32')await fs.chmod(claude,0o755);
+  const detected=await detectAgents(home,{env:{PATH:bin},platform:process.platform});
+  assert.ok(detected.includes('codex')); assert.ok(detected.includes('hermes')); assert.ok(detected.includes('claude'));
+  assert.equal(detected.includes('antigravity'),false);
 });
