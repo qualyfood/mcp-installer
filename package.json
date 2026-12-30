@@ -1,0 +1,33 @@
+{
+  "name": "@qualyfood/mcp-installer",
+  "version": "0.1.0",
+  "description": "Install the Qualy.food MCP connector in supported agent configurations.",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/qualyfood/mcp-installer.git"
+  },
+  "homepage": "https://github.com/qualyfood/mcp-installer#readme",
+  "bugs": {
+    "url": "https://github.com/qualyfood/mcp-installer/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "type": "module",
+  "bin": {
+    "qualyfood-mcp": "bin/qualyfood-mcp.js"
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "files": [
+    "bin",
+    "README.md"
+  ],
+  "dependencies": {
+    "@iarna/toml": "3.0.0",
+    "yaml": "2.9.1"
+  },
+  "scripts": { "test": "node --test installer.test.mjs" }
+}

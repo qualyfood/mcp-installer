@@ -1,0 +1,49 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs/promises';
+import os from 'node:os';
+import path from 'node:path';
+import {authorizeAgent,canonicalEndpoint,updateConfig,validateEndpoint,writeConfig} from './bin/qualyfood-mcp.js';
+
+test('updates each supported config without removing unrelated servers',()=>{
+  const endpoint='https://qualy.food/mcp',auth='Basic cXVhbHlmb29kOnRlc3Q=';
+  const toml=updateConfig('[mcp_servers.other]\nurl = \"https://other/mcp\"\n','codex',endpoint,auth);
+  assert.match(toml,/mcp_servers\.other/);assert.match(toml,/mcp_servers\.qualyfood/);assert.match(toml,/http_headers/);
+  const claude=JSON.parse(updateConfig('{\"mcpServers\":{\"other\":{\"type\":\"http\",\"url\":\"https://other\"}}}','claude',endpoint));
+  assert.equal(claude.mcpServers.other.url,'https://other');assert.equal(claude.mcpServers.qualyfood.url,endpoint);
+  const hermes=updateConfig('mcp_servers:\n  other:\n    url: https://other/mcp\n','hermes',endpoint);
+  assert.match(hermes,/other/);assert.match(hermes,/qualyfood/);
+});
+
+test('rejects unsafe endpoint schemes and credentials',()=>{
+  assert.throws(()=>validateEndpoint('http://qualy.food/mcp'),/HTTPS/);
+  assert.throws(()=>validateEndpoint('https://user:pass@qualy.food/mcp'),/credenciais/);
+  assert.equal(validateEndpoint('http://127.0.0.1:3001/mcp'),'http://127.0.0.1:3001/mcp');
+});
+
+test('uses canonical discovery address for loopback aliases only',()=>{
+  assert.equal(canonicalEndpoint('http://127.0.0.1:3001/mcp','http://localhost:3001/mcp'),'http://localhost:3001/mcp');
+  assert.throws(()=>canonicalEndpoint('http://127.0.0.1:3001/mcp','http://localhost:3002/mcp'),/outro endpoint/);
+  assert.throws(()=>canonicalEndpoint('https://qualy.food/mcp','https://other.example/mcp'),/outro endpoint/);
+});
+
+test('writes atomically, creates a backup, and is idempotent',async()=>{
+  const directory=await fs.mkdtemp(path.join(os.tmpdir(),'qualyfood-mcp-'));const file=path.join(directory,'config.json');
+  assert.equal(await writeConfig(file,'{\"old\":true}\n'),true);
+  assert.equal(await writeConfig(file,'{\"new\":true}\n'),true);
+  assert.equal(await writeConfig(file,'{\"new\":true}\n'),false);
+  assert.equal((await fs.readFile(file,'utf8')).trim(),'{\"new\":true}');
+  const files=await fs.readdir(directory);assert.equal(files.filter(name=>name.startsWith('config.json.bak.')).length,1);
+});
+
+test('starts native OAuth login after installation when agent supports it',async()=>{
+  const calls=[];const logs=[];const run=async(command,args)=>{calls.push([command,args])};
+  assert.equal(await authorizeAgent('codex',{run,log:message=>logs.push(message)}),'authorized');
+  assert.deepEqual(calls,[['codex',['mcp','login','qualyfood']]]);
+  assert.match(logs.join('\n'),/janela do navegador/);
+  assert.equal(await authorizeAgent('antigravity',{run,log:message=>logs.push(message)}),'pending');
+});
+
+test('reports OAuth login failure with actionable command',async()=>{
+  await assert.rejects(authorizeAgent('claude',{run:async()=>{throw new Error('fail')}}),/claude mcp login qualyfood/);
+});
