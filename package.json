@@ -16,13 +16,13 @@
   },
   "type": "module",
   "bin": {
-    "qualyfood-mcp": "bin/qualyfood-mcp.js"
+    "qualyfood-mcp": "dist/qualyfood-mcp.js"
   },
   "engines": {
     "node": ">=22.13.0"
   },
   "files": [
-    "bin",
+    "dist",
     "README.md",
     "docs",
     "plugins",
@@ -35,6 +35,13 @@
     "yaml": "2.9.1"
   },
   "scripts": {
-    "test": "node --test installer.test.mjs"
+    "build": "tsc -p tsconfig.build.json",
+    "prepack": "npm run build",
+    "test": "node --experimental-strip-types --test installer.test.ts",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "typescript": "^7.1.2"
   }
 }

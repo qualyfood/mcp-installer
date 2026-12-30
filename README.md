@@ -438,6 +438,20 @@ Corrija o TOML, JSON ou YAML indicado na mensagem. O instalador não substitui u
 
 Confirme o acesso à internet e tente `validate`. Falhas HTTP ou de autenticação devem ser avaliadas pela mensagem apresentada. Em caso de limite de requisições, aguarde antes de repetir a operação.
 
+## Desenvolvimento
+
+O código-fonte fica em `bin/qualyfood-mcp.ts`. O pacote npm distribui `dist/qualyfood-mcp.js`, compilado pelo TypeScript; consumidores não precisam executar TypeScript dentro de `node_modules`.
+
+```bash
+npm ci
+npm run typecheck
+npm test
+npm run build
+npm pack
+```
+
+`prepack` recompila o executável antes de gerar o tarball ou publicar. `dist/` não é versionado. Para testar o artefato distribuído, instale o `.tgz` em uma pasta temporária e execute `qualyfood-mcp status --agent codex`; esse comando não modifica configurações nem inicia login.
+
 ## Links
 
 - [Painel MCP Qualy.food](https://qualy.food/app/mcp)

@@ -8,6 +8,8 @@ on:
       - package-lock.json
       - README.md
       - bin/**
+      - installer.test.ts
+      - tsconfig*.json
       - .github/workflows/publish-npm.yml
   workflow_dispatch:
 
@@ -30,6 +32,10 @@ jobs:
         run: npm ci
       - name: Test
         run: npm test
+      - name: Check TypeScript
+        run: npm run typecheck
+      - name: Build distributed JavaScript
+        run: npm run build
       - name: Publish new version
         shell: bash
         env:

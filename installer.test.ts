@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
-import {agentDefinitions,authorizeAgent,canonicalEndpoint,detectAgents,updateConfig,validateEndpoint,writeConfig} from './bin/qualyfood-mcp.js';
+import {agentDefinitions,authorizeAgent,canonicalEndpoint,detectAgents,updateConfig,validateEndpoint,writeConfig} from './bin/qualyfood-mcp.ts';
 
 test('updates each supported config without removing unrelated servers',()=>{
   const endpoint='https://qualy.food/mcp',auth='Basic cXVhbHlmb29kOnRlc3Q=';
@@ -37,7 +37,7 @@ test('writes atomically, creates a backup, and is idempotent',async()=>{
 });
 
 test('starts native OAuth login after installation when agent supports it',async()=>{
-  const calls=[];const logs=[];const run=async(command,args)=>{calls.push([command,args])};
+  const calls: [string,string[]][]=[];const logs: string[]=[];const run=async(command:string,args:string[]):Promise<void>=>{calls.push([command,args])};
   assert.equal(await authorizeAgent('codex',{run,log:message=>logs.push(message)}),'authorized');
   assert.deepEqual(calls,[['codex',['mcp','login','qualyfood']]]);
   assert.match(logs.join('\n'),/janela do navegador/);
@@ -58,3 +58,4 @@ test('detects installed agent configs and executable commands',async()=>{
   assert.ok(detected.includes('codex')); assert.ok(detected.includes('hermes')); assert.ok(detected.includes('claude'));
   assert.equal(detected.includes('antigravity'),false);
 });
+
