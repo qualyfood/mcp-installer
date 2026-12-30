@@ -290,6 +290,8 @@ Se o Muse utilizado disponibilizar um connector ou uma API para MCP remoto:
 2. Selecione OAuth quando houver suporte e conclua o consentimento na Qualy.food.
 3. Caso o produto aceite apenas Basic Auth, utilize o e-mail da conta e um token MCP criado no painel.
 
+O servidor anuncia nome e ícones oficiais no `initialize` MCP. O site também publica [site.webmanifest](https://qualy.food/site.webmanifest), com PNG 192×192, PNG 512×512 e SVG. A escolha da logo e o cache são controlados pelo cliente; não existe manifesto proprietário Muse neste instalador.
+
 Não utilize `--agent muse`: o instalador aceita os identificadores listados na [tabela de compatibilidade](#compatibilidade).
 
 ## Grok
