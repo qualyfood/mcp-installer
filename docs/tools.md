@@ -1112,3 +1112,28 @@ Erros da ferramenta chegam com `isError:true` e uma mensagem textual. Erros de a
 - [Painel MCP Qualy.food](https://qualy.food/app/mcp)
 - [Repositório e problemas](https://github.com/qualyfood/mcp-installer)
 - [Model Context Protocol](https://modelcontextprotocol.io/)
+### `qualyfood_list_categories_tree`
+
+Lista a árvore completa de categorias ativas em uma única consulta em lote. Use esta ferramenta preferencial em vez de sondar `qualyfood_list_root_categories` e cada folha.
+
+| Parâmetro | Obrigatório | Padrão |
+| --- | --- | --- |
+| `idCardapio` | Sim | — |
+| `include_images` | Não | `true` |
+| `depth` | Não | `-1` |
+| `limit` | Não | `100` (máx. `1000`) |
+| `offset` | Não | `0` |
+| `response_format` | Não | `json` |
+
+`depth: -1` retorna todos os níveis; `depth: 0` retorna raízes. Cada nó contém `id`, `parentId`, `nome`, `slug`, `ordem`, `descricaoAdicional`, `imagemUrl` e `children`. Resultado inclui `total`, `has_more` e `next_offset`; `imagemUrl` é URL absoluta ou `null`.
+
+~~~json
+{
+  "idCardapio": 1,
+  "include_images": true,
+  "depth": -1,
+  "limit": 100,
+  "offset": 0
+}
+~~~
+
