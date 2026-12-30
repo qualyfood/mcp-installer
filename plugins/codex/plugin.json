@@ -2,11 +2,33 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "qualyfood",
   "version": "0.2.0",
-  "description": "Conecte agentes ao catálogo Qualy.food por MCP remoto com OAuth 2.1.",
+  "description": "Conecte agentes ao catálogo Qualy.Food por MCP remoto com OAuth 2.1.",
   "author": {
-    "name": "Qualy.food",
+    "name": "Qualy.Food",
     "url": "https://qualy.food"
   },
   "homepage": "https://qualy.food/app/mcp",
-  "repository": "https://github.com/qualyfood/mcp-installer"
+  "repository": "https://github.com/qualyfood/mcp-installer",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Qualy.Food",
+        "shortDescription": "Catálogo Qualy.Food para agentes de IA",
+        "longDescription": "Gerencie restaurantes, cardápios, categorias, itens e composições da Qualy.Food por MCP remoto com OAuth 2.1.",
+        "developerName": "Qualy.Food",
+        "category": "Productivity",
+        "capabilities": ["Read", "Write"],
+        "websiteURL": "https://qualy.food",
+        "privacyPolicyURL": "https://qualy.food/politica-de-privacidade",
+        "termsOfServiceURL": "https://qualy.food/termos-de-uso",
+        "defaultPrompt": [
+          "Liste os restaurantes aos quais tenho acesso.",
+          "Consulte e atualize o cardápio que eu indicar."
+        ],
+        "brandColor": "#BF3F20",
+        "composerIcon": "./assets/icon.svg",
+        "logo": "./assets/logo.svg"
+      }
+    }
+  }
 }
