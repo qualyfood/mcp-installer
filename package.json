@@ -1,6 +1,6 @@
 {
   "name": "@qualyfood/mcp-installer",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Install the Qualy.food MCP connector in supported agent configurations.",
   "license": "Apache-2.0",
   "repository": {

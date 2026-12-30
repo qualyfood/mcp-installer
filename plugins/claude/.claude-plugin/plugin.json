@@ -1,6 +1,6 @@
 {
   "name": "qualyfood",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Conecte Claude Code ao catálogo Qualy.Food por MCP remoto com OAuth 2.1.",
   "author": {
     "name": "Qualy.Food",
