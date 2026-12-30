@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "qualyfood": {
+      "type": "http",
+      "url": "https://qualy.food/mcp"
+    }
+  }
+}

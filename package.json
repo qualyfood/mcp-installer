@@ -23,7 +23,11 @@
   },
   "files": [
     "bin",
-    "README.md"
+    "README.md",
+    "docs",
+    "plugins",
+    ".agents",
+    ".claude-plugin"
   ],
   "dependencies": {
     "@clack/prompts": "1.9.1",

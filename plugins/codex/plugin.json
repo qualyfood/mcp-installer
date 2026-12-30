@@ -1,0 +1,12 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "qualyfood",
+  "version": "0.2.0",
+  "description": "Conecte agentes ao catálogo Qualy.food por MCP remoto com OAuth 2.1.",
+  "author": {
+    "name": "Qualy.food",
+    "url": "https://qualy.food"
+  },
+  "homepage": "https://qualy.food/app/mcp",
+  "repository": "https://github.com/qualyfood/mcp-installer"
+}

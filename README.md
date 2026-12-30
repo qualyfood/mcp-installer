@@ -11,6 +11,8 @@ O acesso respeita sua conta, o cliente escolhido e suas permissões na Qualy.foo
 
 - [Começar agora](#começar-agora)
 - [Compatibilidade](#compatibilidade)
+- [Plugins oficiais](#plugins-oficiais)
+- [Referência completa das tools](docs/tools.md)
 - [Codex](#codex)
 - [Claude Code](#claude-code)
 - [Hermes](#hermes)
@@ -51,6 +53,28 @@ O endpoint utilizado é:
 ```text
 https://qualy.food/mcp
 ```
+
+## Plugins oficiais
+
+O repositório também fornece manifests oficiais para instalação como plugin.
+
+### Codex
+
+```bash
+codex plugin marketplace add https://github.com/qualyfood/mcp-installer.git --sparse plugins/codex
+codex plugin add qualyfood@qualyfood-mcp
+```
+
+O plugin configura o MCP remoto com OAuth 2.1. A autorização é solicitada durante a instalação ou na primeira conexão, conforme a versão do Codex.
+
+### Claude Code
+
+```bash
+claude plugin marketplace add https://github.com/qualyfood/mcp-installer.git
+claude plugin install qualyfood@qualyfood-mcp
+```
+
+O plugin usa o servidor MCP remoto da Qualy.food e o fluxo OAuth do Claude Code.
 
 ### Escolher os agentes por comando
 

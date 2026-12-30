@@ -1,0 +1,24 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "qualyfood": {
+      "type": "streamable-http",
+      "url": "https://qualy.food/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "authorizationUrl": "https://qualy.food/oauth/authorize",
+            "tokenUrl": "https://qualy.food/oauth/token",
+            "registrationUrl": "https://qualy.food/oauth/register",
+            "client": {
+              "mode": "dcr"
+            },
+            "resource": "https://qualy.food/mcp",
+            "baseScopes": ["qualyfood:read", "qualyfood:write"]
+          }
+        }
+      }
+    }
+  }
+}

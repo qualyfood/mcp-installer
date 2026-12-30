@@ -1,0 +1,9 @@
+{
+  "name": "qualyfood",
+  "version": "0.2.0",
+  "description": "Conecte agentes ao catálogo Qualy.food por MCP remoto com OAuth 2.1.",
+  "author": {
+    "name": "Qualy.food",
+    "url": "https://qualy.food"
+  }
+}

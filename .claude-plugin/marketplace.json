@@ -1,0 +1,18 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "qualyfood-mcp",
+  "description": "Conecte Claude Code ao catálogo Qualy.food por MCP remoto com OAuth 2.1.",
+  "owner": {
+    "name": "Qualy.food",
+    "email": "comercial@qualy.food"
+  },
+  "plugins": [
+    {
+      "name": "qualyfood",
+      "description": "Conector MCP remoto da Qualy.food para restaurantes e cardápios.",
+      "source": "./plugins/claude",
+      "category": "productivity",
+      "homepage": "https://qualy.food/app/mcp"
+    }
+  ]
+}
