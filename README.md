@@ -61,11 +61,16 @@ O repositório também fornece manifests oficiais para instalação como plugin.
 ### Codex
 
 ```bash
-codex plugin marketplace add https://github.com/qualyfood/mcp-installer.git --sparse plugins/codex
+codex plugin marketplace add https://github.com/qualyfood/mcp-installer.git
 codex plugin add qualyfood@qualyfood-mcp
+codex mcp login qualyfood
 ```
 
-O plugin configura o MCP remoto com OAuth 2.1. A autorização é solicitada durante a instalação ou na primeira conexão, conforme a versão do Codex.
+O plugin configura o MCP remoto com OAuth 2.1. Conclua a autorização no navegador. Para conferir o carregamento do servidor, execute `codex mcp get qualyfood`.
+
+Se usar checkout esparso, inclua também o manifesto do marketplace: `--sparse .agents/plugins --sparse plugins/codex`. Selecionar apenas `plugins/codex` impede o Codex de localizar o marketplace.
+
+Se uma tentativa anterior deixou o marketplace cadastrado com outra origem ou seleção esparsa, execute `codex plugin marketplace remove qualyfood-mcp` antes de repetir a instalação acima.
 
 ### Claude Code
 

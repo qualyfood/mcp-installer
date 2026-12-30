@@ -5,6 +5,17 @@ import os from 'node:os';
 import path from 'node:path';
 import {agentDefinitions,authorizeAgent,canonicalEndpoint,detectAgents,updateConfig,validateEndpoint,writeConfig} from './bin/qualyfood-mcp.ts';
 
+test('Codex plugin uses supported Agent Plugins HTTP fields',async()=>{
+  const file=new URL('./plugins/codex/mcp.json',import.meta.url);
+  const config=JSON.parse(await fs.readFile(file,'utf8'));
+  assert.equal(config.$schema,'https://agent-plugins.org/schemas/1.0.0/mcp.schema.json');
+  const server=config.mcpServers.qualyfood;
+  assert.equal(server.type,'streamable-http');
+  assert.equal(server.url,'https://qualy.food/mcp');
+  // Codex 0.177.4 rejects unknown fields, including per-server extensions.
+  assert.deepEqual(Object.keys(server).filter(key=>!['type','url','headers'].includes(key)),[]);
+});
+
 test('updates each supported config without removing unrelated servers',()=>{
   const endpoint='https://qualy.food/mcp',auth='Basic cXVhbHlmb29kOnRlc3Q=';
   const toml=updateConfig('[mcp_servers.other]\nurl = \"https://other/mcp\"\n','codex',endpoint,auth);
